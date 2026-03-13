@@ -1,0 +1,17 @@
+##one way anova
+setlevel<-read.csv(file.choose(),header=T)
+anovatable<-aov(formula=setindex~dept,data=setlevel)
+summary(anovatable)
+
+##sample T test
+mistime<-read.csv(file.choose(),header=T)
+t.test(mistime$Time,alternative="greater",mu=90)
+
+##paired sample t test
+mistime3<-read.csv(file.choose(),header=T)
+t.test(mistime3$time_g1,mistime3$time_g2,alternative="greater",paired=TRUE)
+
+##two way anova
+setlevel <- read.csv(file.choose(), header = TRUE)
+anovatable <- aov(setindex ~ dept * exp, data = setlevel)
+summary(anovatable)
